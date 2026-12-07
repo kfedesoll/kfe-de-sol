@@ -87,6 +87,11 @@
  *         order Selesai tidak beri points / duit referral. Baki sedia ada kekal.
  *         Rewards kolum 9 'published': false = Draf (pelanggan tidak nampak, tidak
  *         boleh ditebus; admin nampak untuk pratonton). saveReward terima published.
+ * v3.17.0: Pilihan air. Meta 'drink-options' (setMeta dibersihkan oleh normalizeDrinkOpts_):
+ *         saiz (Short/Tall, tambahan harga), tahap manis, shot espresso (harga, had,
+ *         kategori). addOrder terima size / sweet / shot bagi setiap item; harga =
+ *         harga menu + tambahan saiz + shot × harga shot. Nama item jadi
+ *         "Coffee Latte (Ice) · Tall · Kurang Manis · +1 Shot". App lama (tanpa size) masih sah.
  */
 
 function ss_(){ return SpreadsheetApp.getActiveSpreadsheet(); }
@@ -267,7 +272,7 @@ function menuCatalog_(){
 }
 // Item daripada telefon → item dengan nama & harga server. null jika tidak sah.
 // App lama (tanpa id) dipadankan melalui nama, cth. "Coffee Latte (Ice)".
-function priceOrderItem_(i, catalog){
+function priceOrderItem_(i, catalog, drinkOpts){
   let id = String(i.id || '');
   let temp = String(i.temp || '');
   if(!catalog[id]){
@@ -280,7 +285,46 @@ function priceOrderItem_(i, catalog){
   if(!item) return null;
   if(!item.published) return { unavailable: true, name: item.name };
   const t = item.temp ? (temp === 'ice' ? 'Ice' : 'Hot') : '';
-  return { id: id, name: item.name + (t ? ' (' + t + ')' : ''), qty: Number(i.qty), price: rm2_(item.price) };
+  // v3.17.0: saiz, tahap manis & shot espresso. Harga = harga menu + tambahan
+  // saiz + shot × harga shot, semuanya ikut tetapan server (meta 'drink-options').
+  const opts = drinkOpts || getDrinkOptions_();
+  const size = opts.sizesOn ? opts.sizes.find(s => s.id === String(i.size || '')) : null;
+  const sweet = opts.sweetOn && opts.sweet.indexOf(String(i.sweet || '')) > 0 ? String(i.sweet) : '';
+  const shotOk = opts.shotOn && opts.shotCats.indexOf(item.category) !== -1;
+  const shot = shotOk ? Math.max(0, Math.min(opts.shotMax, Math.floor(Number(i.shot) || 0))) : 0;
+  const extra = [size ? size.label : '', sweet, shot ? '+' + shot + ' Shot' : ''].filter(Boolean).join(' · ');
+  const price = item.price + (size ? size.add : 0) + shot * opts.shotPrice;
+  return { id: id, name: item.name + (t ? ' (' + t + ')' : '') + (extra ? ' · ' + extra : ''), qty: Number(i.qty), price: rm2_(price) };
+}
+
+/* ---------- v3.17.0: pilihan air ----------
+   Meta 'drink-options' (JSON) disimpan oleh admin dari tab Menu. Sama dengan
+   normalizeDrinkOpts dalam index.html. Tiada tetapan = saiz Short/Tall dll. */
+const DRINK_OPTS_DEFAULT_ = {
+  sizesOn: true,
+  sizes: [ { id:'short', label:'Short', oz:'8 oz', add:0 }, { id:'tall', label:'Tall', oz:'12 oz', add:1 } ],
+  sweetOn: true, sweet: ['Biasa', 'Kurang Manis', 'Tanpa Gula', 'Lebih Manis'],
+  shotOn: true, shotPrice: 1.5, shotMax: 3, shotCats: ['fresh', 'americano']
+};
+function normalizeDrinkOpts_(raw){
+  const d = DRINK_OPTS_DEFAULT_, r = (raw && typeof raw === 'object') ? raw : {};
+  const num = (v, def, max) => { const n = Number(v); return isFinite(n) && n >= 0 && n <= max ? Math.round(n * 100) / 100 : def; };
+  const txt = (v, def, max) => { const s = cleanText_(v == null ? '' : String(v), max); return s || def; };
+  const sizes = (Array.isArray(r.sizes) && r.sizes.length ? r.sizes : d.sizes).slice(0, 4).map((s, i) => ({
+    id: ['short','tall','grande','venti'][i], label: txt(s && s.label, (d.sizes[i] || {}).label || 'Saiz ' + (i + 1), 20),
+    oz: txt(s && s.oz, '', 12), add: num(s && s.add, i ? 1 : 0, 50) }));
+  const sweet = (Array.isArray(r.sweet) ? r.sweet : d.sweet).map(s => cleanText_(String(s || ''), 24)).filter(Boolean).slice(0, 6);
+  return {
+    sizesOn: r.sizesOn !== false, sizes: sizes,
+    sweetOn: r.sweetOn !== false && sweet.length > 1, sweet: sweet.length ? sweet : d.sweet.slice(),
+    shotOn: r.shotOn !== false, shotPrice: num(r.shotPrice, d.shotPrice, 50), shotMax: Math.max(1, Math.min(5, Math.round(num(r.shotMax, d.shotMax, 5)))),
+    shotCats: Array.isArray(r.shotCats) ? r.shotCats.map(String).slice(0, 20) : d.shotCats.slice()
+  };
+}
+function getDrinkOptions_(){
+  let raw = null;
+  try{ raw = JSON.parse(getMeta_('drink-options', 'null')); }catch(e){}
+  return normalizeDrinkOpts_(raw);
 }
 
 /* ---------- v3.13.0: had request ----------
@@ -1451,7 +1495,7 @@ function doGet_(e){
   const action = e.parameter.action;
 
   if(action === 'version'){
-    return jsonOut_({ version: 'v3.16.0-secure' });
+    return jsonOut_({ version: 'v3.17.0-secure' });
   }
 
   // v3.12.0: ringkasan kewangan setiap bulan (admin)
@@ -1662,7 +1706,8 @@ function doPost_(e){
     o.customerPhone = String(o.customerPhone || '').replace(/\D/g, '').slice(0, 15);
     // v3.13.0: nama & harga diambil daripada menu di server, bukan daripada telefon
     const catalog = menuCatalog_();
-    const priced = items.map(i => priceOrderItem_(i, catalog));
+    const drinkOpts = getDrinkOptions_(); // v3.17.0
+    const priced = items.map(i => priceOrderItem_(i, catalog, drinkOpts));
     if(priced.some(p => !p)) return jsonOut_({ error:'INVALID_ORDER' });
     const off = priced.find(p => p.unavailable);
     if(off) return jsonOut_({ error:'ITEM_UNAVAILABLE', item: off.name });
@@ -1871,6 +1916,15 @@ function doPost_(e){
       const hours = normalizeShopHours_(raw);
       setMeta_('shop-hours', JSON.stringify(hours));
       return jsonOut_({ ok: true, hours: hours });
+    }
+    if(body.key === 'drink-options'){
+      // v3.17.0: simpan versi yang dibersihkan sahaja (harga order bergantung padanya)
+      let raw = null;
+      try{ raw = JSON.parse(body.value); }catch(err){ return jsonOut_({ ok:false, error:'INVALID_OPTIONS' }); }
+      if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return jsonOut_({ ok:false, error:'INVALID_OPTIONS' });
+      const options = normalizeDrinkOpts_(raw);
+      setMeta_('drink-options', JSON.stringify(options));
+      return jsonOut_({ ok: true, options: options });
     }
     setMeta_(body.key, body.value);
     return jsonOut_({ ok: true });

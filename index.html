@@ -480,6 +480,56 @@ body{
 .product-detail-cartbar{ position:absolute; right:0; bottom:0; left:0; z-index:35; display:flex; align-items:center; gap:14px; padding:12px 18px calc(12px + env(safe-area-inset-bottom)); border-top:1px solid #E6DCCF; background:#FFFCF6; box-shadow:0 -5px 18px rgba(43,24,16,.1); }
 .product-detail-add{ flex:1; min-height:50px; border:0; border-radius:999px; background:var(--sol-orange); color:#fff; font:800 15px 'Work Sans',sans-serif; cursor:pointer; }
 .product-detail-cart-total{ min-width:88px; color:var(--coffee-dark); font:700 17px 'Space Mono',monospace; text-align:right; }
+/* v3.17.0: page pilihan air (Design A) — saiz bulat hijau + kotak pilihan bergaris */
+.dopt-page{ --dopt-green:#1F6B47; --dopt-green-soft:#D7EBDF; }
+.dopt-page .product-detail-visual{ min-height:230px; }
+.dopt-page .product-detail-visual img{ height:230px; }
+/* v3.17.0: gambar air besar goyang sekejap-sekejap (sama kitaran dengan menu, lebih lembut) */
+.detail-wiggle{ animation:drink-wiggle-big 4.5s ease-in-out infinite; animation-delay:var(--wd, 0s); transform-origin:50% 92%; }
+@keyframes drink-wiggle-big{
+  0%, 84%, 100%{ transform:none; }
+  86%{ transform:rotate(-4deg) translateY(-4px); }
+  89%{ transform:rotate(3.5deg) translateY(-6px); }
+  92%{ transform:rotate(-2.5deg) translateY(-2px); }
+  95%{ transform:rotate(1.2deg); }
+  98%{ transform:rotate(-.5deg); }
+}
+@media(prefers-reduced-motion:reduce){ .detail-wiggle{ animation:none; } }
+.dopt-page .product-detail-description{ text-align:center; margin:8px 0 6px; }
+.dopt-sec{ margin-top:22px; }
+.dopt-title{ display:flex; align-items:center; gap:8px; margin:0 0 14px; padding-bottom:9px; border-bottom:4px solid #D8EAE0; color:var(--coffee-dark); font:800 18px 'Work Sans',sans-serif; }
+.dopt-req{ display:none; padding:2px 9px; border-radius:999px; background:#FBE3DD; color:#B5462C; font-size:11px; font-weight:800; }
+.dopt-req.show{ display:inline-block; }
+.dopt-sizes{ display:flex; justify-content:center; gap:30px; flex-wrap:wrap; }
+.dopt-size{ display:flex; flex-direction:column; align-items:center; gap:3px; min-width:64px; border:0; background:none; color:var(--coffee-dark); font-family:'Work Sans',sans-serif; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.dopt-ring{ width:60px; height:60px; display:grid; place-items:center; border:2px solid transparent; border-radius:50%; transition:background .2s, border-color .2s, transform .2s; }
+.dopt-size:active .dopt-ring{ transform:scale(.94); }
+.dopt-size.on .dopt-ring{ background:var(--dopt-green-soft); border-color:var(--dopt-green); }
+.dopt-size.on .dopt-dot{ fill:var(--dopt-green); stroke:var(--dopt-green); }
+.dopt-size b{ font-size:14px; font-weight:700; }
+.dopt-size small{ color:var(--coffee-mid); font-size:12px; }
+.dopt-size-price{ color:var(--text-soft); font:11px 'Space Mono',monospace; }
+.dopt-field{ position:relative; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:56px; margin-top:18px; padding:14px 14px 12px; border:1.5px solid #A8A29C; border-radius:8px; background:#fff; }
+.dopt-field.missing{ border-color:#C9553A; box-shadow:0 0 0 3px rgba(201,85,58,.12); }
+.dopt-field > label{ position:absolute; top:-9px; left:12px; padding:0 5px; background:#fff; color:#5F5650; font-size:12px; }
+.dopt-field select{ flex:1; min-width:0; border:0; background:transparent; color:var(--coffee-dark); font:500 16px 'Work Sans',sans-serif; outline:0; cursor:pointer; -webkit-appearance:none; appearance:none; }
+.dopt-chev{ width:22px; height:22px; display:grid; place-items:center; flex-shrink:0; border:1.5px solid var(--dopt-green); border-radius:50%; color:var(--dopt-green); font-size:12px; line-height:1; pointer-events:none; }
+.dopt-text{ color:var(--coffee-dark); font-size:16px; }
+.dopt-text small{ margin-left:4px; color:var(--text-soft); font:12px 'Space Mono',monospace; }
+.dopt-step{ display:flex; align-items:center; gap:12px; }
+.dopt-step button{ width:28px; height:28px; display:grid; place-items:center; padding:0; border:1.5px solid var(--dopt-green); border-radius:50%; background:#fff; color:var(--dopt-green); font-size:16px; font-weight:700; line-height:1; cursor:pointer; }
+.dopt-step button:disabled{ opacity:.35; cursor:default; }
+.dopt-step span{ min-width:16px; text-align:center; font:600 16px 'Work Sans',sans-serif; }
+.dopt-hint{ min-height:18px; margin-top:12px; color:#B5462C; font-size:12.5px; font-weight:700; text-align:center; }
+.dopt-page .product-detail-add{ background:var(--dopt-green); font-weight:500; letter-spacing:.2px; transition:background .2s; }
+.dopt-page .product-detail-add[aria-disabled="true"]{ background:#E5DCD1; color:#9C8A7A; }
+/* v3.17.0: kad menu harga sahaja + baris troli */
+.menu-card-v2 .price small{ font-family:'Work Sans',sans-serif; font-size:11px; }
+.menu-in-cart{ display:inline-block; margin-top:4px; padding:1px 8px; border-radius:9px; background:#D7EBDF; color:#1F6B47; font-size:10.5px; font-weight:800; }
+.menu-go{ width:30px; height:30px; display:grid; place-items:center; flex-shrink:0; border-radius:50%; background:#F3E6D4; color:var(--coffee-mid); font-size:20px; font-weight:700; line-height:1; }
+.line-temp{ display:inline-block; margin-left:6px; padding:2px 8px; border-radius:10px; color:#fff; font-size:10px; font-weight:700; letter-spacing:.3px; vertical-align:middle; }
+.line-temp.hot{ background:#E8862C; } .line-temp.ice{ background:#3B82F6; }
+.line-opts{ margin-top:2px; color:var(--coffee-mid); font-size:12px; }
 .menu-card.sold-out{position:relative;background:#eee7df;pointer-events:none;isolation:isolate}
 .menu-card.sold-out>*{filter:grayscale(.82);opacity:.62}
 .menu-card.sold-out:before{content:'';position:absolute;inset:-3px;z-index:3;border:3px solid #DF301C;border-radius:15px;background:linear-gradient(90deg,transparent 0%,#fff 42%,#DF301C 50%,#fff 58%,transparent 100%) top right/180% 3px no-repeat,linear-gradient(90deg,transparent 0%,#fff 42%,#DF301C 50%,#fff 58%,transparent 100%) bottom right/180% 3px no-repeat;animation:sold-out-line-flow 1.25s linear infinite;pointer-events:none;box-shadow:0 0 8px rgba(223,48,28,.45)}
@@ -540,6 +590,7 @@ body{
   pointer-events:auto; justify-content:space-between; color:var(--coffee-dark);
 }
 #app-frame.customer-mode .menu-list{ padding-bottom:16px; }
+#app-frame.customer-mode .menu-side{ padding-bottom:16px; }
 .next-summary{ min-width:0; font-size:14px; line-height:1.3; color:var(--coffee-mid); }
 .next-summary strong{ color:var(--coffee-dark); }
 
@@ -1737,7 +1788,7 @@ body{
 .customer-tabbar{ position:absolute; right:0; bottom:0; left:0; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); padding:8px 6px calc(8px + env(safe-area-inset-bottom)); background:#FFFCF6; border-top:1px solid #E6DCCF; box-shadow:0 -4px 14px rgba(43,24,16,.08); z-index:30; }
 .customer-tab{ min-width:0; min-height:54px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; border:0; background:transparent; color:#9B958D; font:500 11px 'Work Sans',sans-serif; cursor:pointer; }
 .customer-tab svg{ width:22px; height:22px; flex:0 0 22px; }
-.customer-tab.active{ color:#8F1D2C; background:#F8E7E7; border-radius:10px; font-weight:700; }
+.customer-tab.active{ color:#fff; background:linear-gradient(180deg,#A32336 0%,#8F1D2C 55%,#6E1220 100%); border-radius:12px; font-weight:700; box-shadow:0 4px 10px rgba(110,18,32,.35), inset 0 1px 0 rgba(255,255,255,.25); } /* v3.17.0: merah pekat */
 .primary-tab-page{ flex:1; overflow-y:auto; padding:24px 18px calc(100px + env(safe-area-inset-bottom)); }
 .primary-tab-page h1{ margin:0 6px 14px; color:var(--coffee-dark); font:600 24px 'Fraunces',serif; }
 .reward-message{ margin:14px 6px 0; color:var(--coffee-mid); font-size:14px; line-height:1.5; }
@@ -2339,6 +2390,51 @@ span.reward-detail-img{ height:200px; display:flex; align-items:center; justify-
 .cat-arrow.left{ left:18px; background:linear-gradient(to left, transparent, var(--cream) 70%); justify-content:flex-start; }
 .cat-arrow.right{ right:18px; justify-content:flex-end; }
 .cat-arrow.hidden{ display:none; }
+/* v3.17.0: kategori menegak di kiri, senarai air di kanan */
+.menu-split{ flex:1; min-height:0; display:flex; margin-top:8px; border-top:1px solid #EFE2D2; }
+.menu-side{ width:94px; flex-shrink:0; overflow-y:auto; padding:8px 0 130px; background:#F3E7D6; scrollbar-width:none; }
+.menu-side::-webkit-scrollbar{ display:none; }
+.menu-side .menu-cat-tab{ position:relative; width:100%; display:flex; flex-direction:column; align-items:center; gap:3px; padding:12px 6px; border:0; border-radius:0; background:transparent;
+  color:var(--coffee-mid); font:600 12px/1.2 'Work Sans',sans-serif; white-space:normal; text-align:center; overflow:visible; }
+.menu-side .menu-cat-tab small{ color:var(--text-soft); font-size:10px; font-weight:500; }
+.menu-side-ico{ width:34px; height:34px; display:grid; place-items:center; border-radius:50%; background:#FBF3E7; color:var(--coffee-mid); transition:background .15s, color .15s; }
+.menu-side-ico svg{ width:20px; height:20px; }
+/* Kotak kategori dipilih bersambung dengan garis yang mengelilingi senarai air (macam tab fail):
+   garis kanan senarai kategori = sisi kiri kotak air; kotak aktif menutup garis itu. */
+.menu-split{ --tab-line:#8F1D2C; --tab-w:3.5px; padding:0 10px 10px 0; border-top:0; }
+.menu-side{ box-shadow:inset calc(-1 * var(--tab-w)) 0 0 var(--tab-line); }
+/* Kotak dipilih "timbul" 3D: bayang ke kiri bawah, cahaya di atas, ikon bulat berkilat.
+   Animasi naik hanya sekali bila kategori ditekan (kelas .pop). */
+.menu-side .menu-cat-tab.active{ z-index:1; width:calc(100% - 6px); margin:6px 0 6px 6px; padding:14px 6px 13px; color:var(--tab-line);
+  background:linear-gradient(180deg, #FFFDF8 0%, var(--cream) 55%, #F4E6D2 100%);
+  border:var(--tab-w) solid var(--tab-line); border-right:0; border-radius:14px 0 0 14px;
+  box-shadow:-5px 7px 12px -3px rgba(90,16,26,.35), -1px 2px 0 rgba(90,16,26,.18), inset 0 2px 0 rgba(255,255,255,.9); }
+.menu-side .menu-cat-tab.active .menu-side-ico{ width:38px; height:38px; color:#fff;
+  background:radial-gradient(circle at 35% 30%, #C64457 0%, var(--tab-line) 55%, #5E0F1B 100%);
+  box-shadow:0 4px 8px rgba(90,16,26,.4), inset 0 -2px 3px rgba(0,0,0,.25), inset 0 2px 2px rgba(255,255,255,.35); }
+.menu-side .menu-cat-tab.active .menu-side-label{ font-weight:800; text-shadow:0 1px 0 #fff; }
+.menu-side .menu-cat-tab:not(.active):active{ transform:scale(.95); }
+.menu-side .menu-cat-tab.active.pop{ animation:cat-pop .42s cubic-bezier(.3,1.6,.5,1); transform-origin:right center; }
+.menu-side .menu-cat-tab.active.pop .menu-side-ico{ animation:cat-ico-pop .5s cubic-bezier(.3,1.8,.5,1); }
+@keyframes cat-pop{ 0%{ transform:translateY(4px) scale(.94); box-shadow:none; } 60%{ transform:translateY(-3px) scale(1.04); } 100%{ transform:none; } }
+@keyframes cat-ico-pop{ 0%{ transform:scale(.7); } 55%{ transform:scale(1.18) translateY(-3px); } 100%{ transform:none; } }
+@media(prefers-reduced-motion:reduce){ .menu-side .menu-cat-tab.active.pop, .menu-side .menu-cat-tab.active.pop .menu-side-ico{ animation:none; } }
+.menu-split .menu-list{ padding:10px 12px 130px; border:var(--tab-w) solid var(--tab-line); border-left:0; border-radius:0 16px 16px 0; background:var(--cream); }
+.menu-split .menu-card{ padding:10px; gap:10px; }
+.menu-split .menu-card .photo{ width:52px; height:52px; overflow:visible; }
+/* v3.17.0: gambar air goyang sekejap-sekejap (kitaran 4.5 s, goyang ~0.6 s).
+   Setiap kad mula pada masa berlainan (--wd) supaya tidak bergegar serentak. */
+.menu-card-v2:not(.sold-out) .photo{ animation:drink-wiggle 4.5s ease-in-out infinite; animation-delay:var(--wd, 0s); transform-origin:50% 90%; }
+@keyframes drink-wiggle{
+  0%, 84%, 100%{ transform:none; }
+  86%{ transform:rotate(-7deg) translateY(-2px); }
+  89%{ transform:rotate(6deg) translateY(-3px); }
+  92%{ transform:rotate(-4deg) translateY(-1px); }
+  95%{ transform:rotate(2deg); }
+  98%{ transform:rotate(-1deg); }
+}
+@media(prefers-reduced-motion:reduce){ .menu-card-v2 .photo{ animation:none; } }
+.menu-split .menu-card .info .name{ font-size:14px; }
 .popular-grid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; }
 .popular-card{
   position:relative; background:var(--card); border:1px solid #EFE2D2;
@@ -2528,6 +2624,23 @@ span.reward-detail-img{ height:200px; display:flex; align-items:center; justify-
 /* v3.15.0: tambah / padam kategori & menu */
 .pmenu-toolbar{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
 .pmenu-toolbar p{ margin:0; font-size:13px; color:var(--text-soft); }
+/* v3.17.0: tetapan Pilihan Air */
+.dopt-adm-body{ display:grid; gap:16px; padding:14px 16px 18px; }
+.dopt-adm-group{ display:grid; gap:8px; padding:12px 14px; border:1px solid #EADCC8; border-radius:12px; background:#FFFCF6; }
+.dopt-adm-switch{ display:flex; align-items:center; gap:8px; color:var(--coffee-dark); font-size:14px; cursor:pointer; }
+.dopt-adm-switch input{ width:18px; height:18px; accent-color:#1F6B47; }
+.dopt-adm-head, .dopt-adm-size{ display:grid; grid-template-columns:22px minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr); align-items:center; gap:8px; }
+.dopt-adm-head span{ color:var(--text-soft); font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; }
+.dopt-adm-no{ color:var(--text-soft); font:700 13px 'Space Mono',monospace; text-align:center; }
+.dopt-adm-body input[type=text], .dopt-adm-body input[type=number]{ width:100%; min-width:0; padding:8px 10px; border:1px solid #D9CFC3; border-radius:8px; background:#fff; color:var(--coffee-dark); font:500 14px 'Work Sans',sans-serif; }
+.dopt-adm-money{ display:flex; align-items:center; gap:6px; color:var(--coffee-mid); font-size:13px; white-space:nowrap; }
+.dopt-adm-money input{ width:80px !important; }
+.dopt-adm-inline{ display:flex; flex-wrap:wrap; gap:14px; }
+.dopt-adm-cats{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 14px; color:var(--coffee-mid); font-size:13px; }
+.dopt-adm-chk{ display:flex; align-items:center; gap:5px; cursor:pointer; }
+.dopt-adm-chk input{ accent-color:#1F6B47; }
+.dopt-adm-note{ margin:0; color:var(--text-soft); font-size:12px; }
+.dopt-adm-save{ justify-self:start; width:auto; padding:10px 20px; }
 .pmenu-add-cat{ border:0; border-radius:22px; padding:10px 18px; background:var(--coffee-dark); color:#fff; font:700 13px 'Work Sans',sans-serif; cursor:pointer; }
 .pmenu-add-cat:active{ transform:scale(.97); }
 .pmenu-section-header{ display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
@@ -2811,11 +2924,19 @@ const GAS_URL = 'https://script.google.com/macros/s/AKfycbwJeSEszdLBr_UnwFq-W1kX
    Keluaran baru: tukar APP_VERSION + BUILD_DATE dan tambah catatan di ATAS
    senarai CHANGELOG. Tajuk tab, skrin pembuka, log masuk admin dan
    Admin > Sistem semuanya baca dari sini. */
-const APP_VERSION = '3.16.0';
-const BUILD_DATE = '2026-11-18';
+const APP_VERSION = '3.17.0';
+const BUILD_DATE = '2026-12-07';
 // Versi Apps Script (action=version) yang app ini perlukan
-const REQUIRED_SERVER_VERSION = '3.16.0';
+const REQUIRED_SERVER_VERSION = '3.17.0';
 const CHANGELOG = [
+  { version:'3.17.0', date:'2026-12-07', title:'Page pilihan air: saiz, panas / sejuk, tahap manis, shot', items:[
+    'Menu pelanggan: kad air tunjuk harga sahaja (tiada butang + / − dan Hot/Ice). Tekan air untuk buka page pilihan',
+    'Page pilihan air baru: pilih saiz (bulatan hijau), Suhu wajib dipilih (tiada lagi auto Panas), Tahap Manis, Shot Espresso tambahan, Kuantiti',
+    'Butang Tambah ke Troli kelabu selagi saiz dan suhu belum dipilih',
+    'Troli asingkan setiap pilihan, cth. 2 Latte Short Panas + 1 Latte Tall Sejuk',
+    'Admin > Menu > Pilihan Air: tukar nama saiz, isi padu, tambahan harga, senarai tahap manis, harga & had shot; boleh matikan setiap pilihan',
+    'Animasi asap dan titisan air di page air dibuang'
+  ]},
   { version:'3.16.0', date:'2026-11-18', title:'Suis Aktif points & referral, tebus dari Senarai Pelanggan', items:[
     'Admin > Reward: Tetapan Points dan Tetapan Duit Referral ada suis Aktif / Tidak Aktif. Tidak Aktif = order Selesai tidak beri points / duit (baki lama kekal)',
     'Admin > Pelanggan > Senarai Pelanggan: kolum Points, Duit (RM) dan Air Percuma',
@@ -3196,7 +3317,7 @@ function removeMenuItem(id){
   const idx = MENU.findIndex(m => m.id === id);
   if(idx === -1) return false;
   MENU.splice(idx, 1);
-  if(typeof state !== 'undefined' && state.cart && state.cart[id]) delete state.cart[id];
+  if(typeof state !== 'undefined' && state.cart) dropItemFromCart(id);
   return true;
 }
 // Pulangkan true jika susunan kategori / menu berubah
@@ -3225,6 +3346,96 @@ function saveMenuStructureCache(data){
 }
 // (salinan localStorage dipakai semasa app mula, sebelum render() pertama)
 
+/* ---------- v3.17.0: pilihan air (saiz, suhu, tahap manis, shot espresso) ----------
+   Tetapan dalam meta 'drink-options' (admin tukar di tab Menu). Server guna
+   tetapan yang sama untuk kira harga. Troli kini satu baris bagi setiap
+   gabungan pilihan: kunci "id~saiz~suhu~manis~shot" → kuantiti. */
+const DRINK_OPTS_KEY = 'kfedeSolDrinkOptions';
+const DRINK_OPTS_DEFAULT = {
+  sizesOn: true,
+  sizes: [ { id:'short', label:'Short', oz:'8 oz', add:0 }, { id:'tall', label:'Tall', oz:'12 oz', add:1 } ],
+  sweetOn: true,
+  sweet: ['Biasa', 'Kurang Manis', 'Tanpa Gula', 'Lebih Manis'],
+  shotOn: true, shotPrice: 1.5, shotMax: 3, shotCats: ['fresh', 'americano']
+};
+function normalizeDrinkOpts(raw){
+  const d = DRINK_OPTS_DEFAULT, r = (raw && typeof raw === 'object') ? raw : {};
+  const num = (v, def, max) => { const n = Number(v); return isFinite(n) && n >= 0 && n <= max ? Math.round(n * 100) / 100 : def; };
+  const txt = (v, def, max) => { const s = String(v == null ? '' : v).trim().slice(0, max); return s || def; };
+  const sizes = (Array.isArray(r.sizes) && r.sizes.length ? r.sizes : d.sizes).slice(0, 4).map((s, i) => ({
+    id: ['short','tall','grande','venti'][i], label: txt(s && s.label, (d.sizes[i] || {}).label || 'Saiz ' + (i + 1), 20),
+    oz: txt(s && s.oz, '', 12), add: num(s && s.add, i ? 1 : 0, 50) }));
+  const sweet = (Array.isArray(r.sweet) ? r.sweet : d.sweet).map(s => String(s || '').trim().slice(0, 24)).filter(Boolean).slice(0, 6);
+  return {
+    sizesOn: r.sizesOn !== false, sizes,
+    sweetOn: r.sweetOn !== false && sweet.length > 1, sweet: sweet.length ? sweet : d.sweet.slice(),
+    shotOn: r.shotOn !== false, shotPrice: num(r.shotPrice, d.shotPrice, 50), shotMax: Math.max(1, Math.min(5, Math.round(num(r.shotMax, d.shotMax, 5)))),
+    shotCats: Array.isArray(r.shotCats) ? r.shotCats.map(String).slice(0, 20) : d.shotCats.slice()
+  };
+}
+let DRINK_OPTS = (() => { try{ return normalizeDrinkOpts(JSON.parse(localStorage.getItem(DRINK_OPTS_KEY) || 'null')); }catch(e){ return normalizeDrinkOpts(null); } })();
+async function loadDrinkOptions(){
+  try{
+    const data = await gasGet('meta', { key:'drink-options' });
+    if(!data || data.value == null) return false;
+    const next = normalizeDrinkOpts(typeof data.value === 'string' ? JSON.parse(data.value) : data.value);
+    const changed = JSON.stringify(next) !== JSON.stringify(DRINK_OPTS);
+    DRINK_OPTS = next;
+    try{ localStorage.setItem(DRINK_OPTS_KEY, JSON.stringify(next)); }catch(e){}
+    return changed;
+  }catch(e){ return false; }
+}
+// Pilihan yang berkaitan untuk satu menu
+function itemHasTemp(item){ return item.temp === 'both'; }
+function itemHasShot(item){ return DRINK_OPTS.shotOn && DRINK_OPTS.shotCats.includes(item.category); }
+function itemSizes(){ return DRINK_OPTS.sizesOn ? DRINK_OPTS.sizes : []; }
+function cartKey(id, o){ o = o || {}; return [id, o.size || '', o.temp || '', o.sweet || '', Number(o.shot) || 0].join('~'); }
+function parseCartKey(key){
+  const p = String(key).split('~');
+  return { id:p[0], size:p[1] || '', temp:p[2] || '', sweet:p[3] || '', shot:Number(p[4]) || 0 };
+}
+function lineUnitPrice(item, o){
+  const size = DRINK_OPTS.sizes.find(s => s.id === o.size);
+  return getItemPrice(item) + (size ? size.add : 0) + (Number(o.shot) || 0) * DRINK_OPTS.shotPrice;
+}
+function lineOptionText(o){
+  const size = DRINK_OPTS.sizes.find(s => s.id === o.size);
+  return [o.temp === 'hot' ? 'Panas' : o.temp === 'ice' ? 'Sejuk' : '', size ? size.label : '', o.sweet && o.sweet !== DRINK_OPTS.sweet[0] ? o.sweet : '',
+    o.shot ? '+' + o.shot + ' Shot' : ''].filter(Boolean).join(' · ');
+}
+// Semua baris troli yang sah: [{ key, item, opts, qty, unit }]
+function cartLines(){
+  const out = [];
+  Object.keys(state.cart || {}).forEach(key => {
+    const qty = Number(state.cart[key]) || 0;
+    if(qty <= 0) return;
+    const opts = parseCartKey(key);
+    const item = MENU.find(m => m.id === opts.id);
+    if(!item) return;
+    out.push({ key, item, opts, qty, unit: lineUnitPrice(item, opts) });
+  });
+  return out;
+}
+function cartTotals(){
+  return cartLines().reduce((t, l) => ({ qty: t.qty + l.qty, price: t.price + l.qty * l.unit }), { qty:0, price:0 });
+}
+function itemQtyInCart(id){ return cartLines().filter(l => l.item.id === id).reduce((s, l) => s + l.qty, 0); }
+function dropItemFromCart(id){
+  Object.keys(state.cart || {}).forEach(key => { if(parseCartKey(key).id === id) delete state.cart[key]; });
+}
+// Troli lama (kunci = id sahaja) ditukar ke kunci baru
+function migrateCart(cart, temps){
+  const out = {};
+  Object.keys(cart || {}).forEach(key => {
+    const qty = Number(cart[key]) || 0;
+    if(qty <= 0) return;
+    if(key.includes('~')){ out[key] = qty; return; }
+    const item = MENU.find(m => m.id === key);
+    out[cartKey(key, { temp: item && itemHasTemp(item) ? ((temps || {})[key] || 'hot') : '' })] = qty;
+  });
+  return out;
+}
+
 let state = {
   view: 'splash',
   mode: 'customer',
@@ -3242,7 +3453,9 @@ let state = {
   itemDetailId: null,   // item id for detail modal (menu list)
   detailQty: 1,
   popularDetailId: null, // item id for detail in popular section
-  itemTemp: {},          // { itemId: 'hot' | 'ice' } - hot/ice selection per item
+  itemTemp: {},          // (lama) sebelum v3.17.0; troli kini simpan suhu dalam kunci baris
+  detailOpts: { size:'', temp:'', sweet:'', shot:0 }, // v3.17.0: pilihan di page air
+  detailTried: false,    // v3.17.0: tekan Tambah sebelum pilih → tunjuk kotak wajib
   loggedInAdmin: null,
   adminSessionToken: null,
   shopClosed: false,
@@ -3280,8 +3493,8 @@ try{
   if(saved && allowedViews.includes(saved.view)){
     state.view = saved.view;
     state.customer = saved.customer || null;
-    state.cart = saved.cart || {};
-    state.itemTemp = saved.itemTemp || {};
+    state.cart = migrateCart(saved.cart, saved.itemTemp);
+    state.itemTemp = {};
     state.myOrderIds = saved.myOrderIds || [];
     state.myReceipts = saved.myReceipts || [];
     state.loggedInAdmin = saved.loggedInAdmin || null;
@@ -3313,8 +3526,8 @@ if(!state.customer){
       state.customer = durable.customer;
       state.myOrderIds = durable.myOrderIds || [];
       state.myReceipts = durable.myReceipts || [];
-      state.cart = durable.cart || {};
-      state.itemTemp = durable.itemTemp || {};
+      state.cart = migrateCart(durable.cart, durable.itemTemp);
+      state.itemTemp = {};
       state.view = state.myOrderIds.length ? 'waiting' : 'promo';
     }
   }catch(e){ console.warn('Customer restore skipped', e); }
@@ -3476,7 +3689,13 @@ function printReceiptOrder(order){
 function scrollActiveTabIntoView(){
   const active = document.querySelector('.menu-cat-tab.active');
   if(active){
-    active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+    // v3.17.0: kategori kini menegak; hanya skrol senarai kategori sendiri
+    const side = active.closest('.menu-side');
+    if(side){
+      const top = active.offsetTop - side.offsetTop, bottom = top + active.offsetHeight;
+      if(top < side.scrollTop) side.scrollTo({ top: top - 8, behavior:'smooth' });
+      else if(bottom > side.scrollTop + side.clientHeight) side.scrollTo({ top: bottom - side.clientHeight + 8, behavior:'smooth' });
+    } else active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }
 }
 
@@ -3900,6 +4119,8 @@ async function saveExtraHoursList(slots){
 
 /* ---------- menu meta (descriptions + image URLs from Sheets/Drive) ---------- */
 async function loadMenuMeta(){
+  // v3.17.0: tetapan saiz / manis / shot dimuat bersama menu
+  loadDrinkOptions().then(changed => { if(changed && ['menu','item-detail','preview'].includes(state.view)) render(); });
   try{
     const data = await gasGet('menuMeta');
     if(!data || data.error) return;
@@ -3947,7 +4168,7 @@ async function loadMenuMeta(){
           const published = !(item.published === false || String(item.published).toLowerCase() === 'false' || String(item.published) === '0');
           if(menuPublished[item.id] !== published){
             menuPublished[item.id] = published;
-            if(!published && state.cart[item.id]) state.cart[item.id] = 0;
+            if(!published) dropItemFromCart(item.id);
             changed = true;
           }
         }
@@ -4365,7 +4586,7 @@ async function deletePromotion(id){
    back to the top (after pressing +, or whenever a status poll redrew the
    page). The scroll position of each scrolling area is now carried over as
    long as the same screen is being redrawn. */
-const SCROLL_AREAS = ['.menu-list', '.primary-tab-page', '.waiting', '.admin-wrap', '.activity-list', '.menu-cat-tabs', '.zoom-modal-content'];
+const SCROLL_AREAS = ['.menu-list', '.primary-tab-page', '.waiting', '.admin-wrap', '.activity-list', '.menu-cat-tabs', '.menu-side', '.zoom-modal-content'];
 var renderedScrollKey = null;
 function scrollKey(){
   return [state.view, state.menuCategory || '', state.adminTab || '', state.adminSubTab || '', state.activeQueueId || '', state.itemDetailId || ''].join('|');
@@ -4438,6 +4659,8 @@ function render(){
   const saved = key === renderedScrollKey
     ? SCROLL_AREAS.map(sel => { const el = frame.querySelector(sel); return el ? [el.scrollTop, el.scrollLeft] : null; })
     : null;
+  const sideEl = frame.querySelector('.menu-side');
+  const sideTop = sideEl ? sideEl.scrollTop : null;
   // v3.6.0: kotak yang sedang ditaip (ada id) kekal fokus bila page dilukis semula,
   // cth. pesanan baru masuk semasa admin menaip notifikasi atau carian pelanggan.
   const active = document.activeElement;
@@ -4461,6 +4684,8 @@ function render(){
     const el = saved[i] && frame.querySelector(sel);
     if(el){ el.scrollTop = saved[i][0]; el.scrollLeft = saved[i][1]; }
   });
+  // v3.17.0: senarai kategori kiri kekal di tempatnya bila tukar kategori
+  if(!saved && sideTop != null){ const side = frame.querySelector('.menu-side'); if(side) side.scrollTop = sideTop; }
 }
 
 function renderPage(){
@@ -4801,19 +5026,44 @@ function renderPage(){
   if(productDetailMinus) productDetailMinus.onclick = () => { state.detailQty = Math.max(1, Number(state.detailQty || 1) - 1); render(); };
   const productDetailPlus = document.getElementById('productDetailPlus');
   if(productDetailPlus) productDetailPlus.onclick = () => { state.detailQty = Math.min(20, Number(state.detailQty || 1) + 1); render(); };
-  startSteam(document.querySelector('.fx-steam-canvas'));
-  document.querySelectorAll('[data-detail-temp]').forEach(btn=>{
+  // v3.17.0: pilihan air (render semula tanpa lompat ke atas page)
+  const rerenderDetail = () => {
+    const page = document.querySelector('.product-detail-page');
+    const top = page ? page.scrollTop : 0;
+    render();
+    const again = document.querySelector('.product-detail-page');
+    if(again) again.scrollTop = top;
+  };
+  document.querySelectorAll('[data-detail-size]').forEach(btn=>{
+    btn.onclick = () => { state.detailOpts.size = btn.dataset.detailSize; rerenderDetail(); };
+  });
+  const detailTemp = document.getElementById('detailTemp');
+  if(detailTemp) detailTemp.onchange = () => { state.detailOpts.temp = detailTemp.value; rerenderDetail(); };
+  const detailSweet = document.getElementById('detailSweet');
+  if(detailSweet) detailSweet.onchange = () => { state.detailOpts.sweet = detailSweet.value; rerenderDetail(); };
+  document.querySelectorAll('[data-detail-shot]').forEach(btn=>{
     btn.onclick = () => {
-      if(state.itemDetailId) state.itemTemp[state.itemDetailId] = btn.dataset.detailTemp;
-      render();
+      state.detailOpts.shot = Math.max(0, Math.min(DRINK_OPTS.shotMax, (Number(state.detailOpts.shot) || 0) + Number(btn.dataset.detailShot)));
+      rerenderDetail();
     };
   });
+  if(productDetailMinus) productDetailMinus.onclick = () => { state.detailQty = Math.max(1, Number(state.detailQty || 1) - 1); rerenderDetail(); };
+  if(productDetailPlus) productDetailPlus.onclick = () => { state.detailQty = Math.min(20, Number(state.detailQty || 1) + 1); rerenderDetail(); };
   const productDetailAdd = document.getElementById('productDetailAdd');
   if(productDetailAdd){
     productDetailAdd.onclick = () => {
       const item = MENU.find(m => m.id === state.itemDetailId);
       if(!item || !isItemPublished(item)) return;
-      state.cart[item.id] = (state.cart[item.id] || 0) + Math.max(1, Number(state.detailQty || 1));
+      const need = detailMissing(item);
+      if(need){
+        state.detailTried = true;
+        showToast(need === 'size' ? 'Pilih saiz dahulu.' : 'Pilih panas atau sejuk dahulu.', 'error');
+        rerenderDetail();
+        return;
+      }
+      const o = state.detailOpts;
+      const key = cartKey(item.id, { size:o.size, temp:itemHasTemp(item) ? o.temp : '', sweet:DRINK_OPTS.sweetOn ? o.sweet : '', shot:itemHasShot(item) ? o.shot : 0 });
+      state.cart[key] = (state.cart[key] || 0) + Math.max(1, Number(state.detailQty || 1));
       state.view = 'menu';
       state.detailQty = 1;
       showToast(`${getItemName(item)} ditambah ke troli.`, 'success');
@@ -6141,25 +6391,78 @@ function renderProductDetail(){
   const item = MENU.find(m => m.id === state.itemDetailId);
   if(!item){ state.view = 'menu'; return renderMenu(); }
   const qty = Math.max(1, Number(state.detailQty || 1));
-  const temp = state.itemTemp[item.id] || 'hot';
-  const price = getItemPrice(item);
-  const tempOptions = item.temp === 'both' ? `<div class="product-detail-label">Pilihan minuman</div>
-    <div class="product-temp-options" role="group" aria-label="Pilihan minuman panas atau sejuk">
-      <button class="product-temp-btn ${temp==='hot'?'active':''}" data-detail-temp="hot">Hot</button>
-      <button class="product-temp-btn ${temp==='ice'?'active':''}" data-detail-temp="ice">Ice</button>
-    </div>` : '';
-  return `<div class="product-detail-page">
+  const o = state.detailOpts;
+  const sizes = itemSizes();
+  const hasTemp = itemHasTemp(item), hasShot = itemHasShot(item), hasSweet = DRINK_OPTS.sweetOn;
+  const need = detailMissing(item);
+  const tried = state.detailTried;
+  const unit = lineUnitPrice(item, o);
+  const sizeHtml = sizes.length ? `<section class="dopt-sec">
+      <h2 class="dopt-title">Pilih Saiz <span class="dopt-req ${tried && need === 'size' ? 'show' : ''}">Wajib</span></h2>
+      <div class="dopt-sizes" role="radiogroup" aria-label="Saiz air">${sizes.map((s, i) => `
+        <button type="button" class="dopt-size ${o.size === s.id ? 'on' : ''}" data-detail-size="${s.id}" role="radio" aria-checked="${o.size === s.id}">
+          <span class="dopt-ring">${cupOutline(24 + i * 6)}</span>
+          <b>${escapeHtml(s.label)}</b>${s.oz ? `<small>${escapeHtml(s.oz)}</small>` : ''}
+          <span class="dopt-size-price">${fmt(getItemPrice(item) + s.add)}</span>
+        </button>`).join('')}
+      </div>
+    </section>` : '';
+  const tempHtml = hasTemp ? `<div class="dopt-field ${tried && need === 'temp' ? 'missing' : ''}">
+        <label for="detailTemp">Suhu *</label>
+        <select id="detailTemp"><option value="" ${o.temp ? '' : 'selected'} disabled>Pilih panas atau sejuk</option>
+          <option value="hot" ${o.temp === 'hot' ? 'selected' : ''}>Panas (Hot)</option><option value="ice" ${o.temp === 'ice' ? 'selected' : ''}>Sejuk (Ice)</option></select>
+        <span class="dopt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>` : '';
+  const sweetHtml = hasSweet ? `<div class="dopt-field">
+        <label for="detailSweet">Tahap Manis</label>
+        <select id="detailSweet">${DRINK_OPTS.sweet.map(s => `<option ${(o.sweet || DRINK_OPTS.sweet[0]) === s ? 'selected' : ''}>${escapeHtml(s)}</option>`).join('')}</select>
+        <span class="dopt-chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="10" height="10"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>` : '';
+  const shotHtml = hasShot ? `<div class="dopt-field">
+        <label>Espresso</label><span class="dopt-text">Shot tambahan <small>+${fmt(DRINK_OPTS.shotPrice)}</small></span>
+        <div class="dopt-step"><button type="button" data-detail-shot="-1" aria-label="Kurangkan shot" ${o.shot ? '' : 'disabled'}>−</button><span>${o.shot}</span><button type="button" data-detail-shot="1" aria-label="Tambah shot" ${o.shot >= DRINK_OPTS.shotMax ? 'disabled' : ''}>+</button></div>
+      </div>` : '';
+  const hint = need === 'size' ? 'Pilih saiz dahulu' : need === 'temp' ? 'Pilih panas atau sejuk' : '';
+  return `<div class="product-detail-page dopt-page">
     <button class="product-detail-back" id="productDetailBack" aria-label="Kembali ke menu">${ICON_BACK}<span>Kembali</span></button>
-    <div class="product-detail-visual"><div class="drink-fx ${drinkIsHot(item, temp) ? 'fx-hot' : 'fx-ice'}"><img src="${getItemImage(item)}" alt="${escapeHtml(getItemName(item))}">${drinkFxLayers(drinkIsHot(item, temp), getItemImage(item), FX_SHAPES[item.id])}</div></div>
+    <div class="product-detail-visual"><img class="detail-wiggle" src="${getItemImage(item)}" alt="${escapeHtml(getItemName(item))}" style="--wd:-${((Date.now() / 1000) % 4.5).toFixed(2)}s"></div>
     <h1 class="product-detail-name">${escapeHtml(getItemName(item))}</h1>
     <p class="product-detail-description">${escapeHtml(getItemDesc(item) || 'Minuman istimewa yang disediakan segar untuk dinikmati pada bila-bila masa.')}</p>
-    ${tempOptions}
-    <div class="product-detail-qty-row">
-      <div><div class="product-detail-label">Kuantiti</div><div class="product-detail-stepper"><button id="productDetailMinus" aria-label="Kurangkan kuantiti">−</button><span class="product-detail-qty">${qty}</span><button id="productDetailPlus" aria-label="Tambah kuantiti">+</button></div></div>
-      <div><div class="product-detail-label">Harga</div><div class="product-detail-price">${fmt(price * qty)}</div></div>
-    </div>
-    <div class="product-detail-cartbar"><button class="product-detail-add" id="productDetailAdd">Tambah ke Troli</button><div class="product-detail-cart-total">${fmt(price * qty)}</div></div>
+    ${sizeHtml}
+    <section class="dopt-sec">
+      <h2 class="dopt-title">Pilihan Air</h2>
+      ${tempHtml}${sweetHtml}${shotHtml}
+      <div class="dopt-field">
+        <label>Kuantiti</label><span class="dopt-text">Cawan</span>
+        <div class="dopt-step"><button type="button" id="productDetailMinus" aria-label="Kurangkan kuantiti" ${qty > 1 ? '' : 'disabled'}>−</button><span>${qty}</span><button type="button" id="productDetailPlus" aria-label="Tambah kuantiti" ${qty >= 20 ? 'disabled' : ''}>+</button></div>
+      </div>
+    </section>
+    <p class="dopt-hint">${hint}</p>
+    <div class="product-detail-cartbar"><button class="product-detail-add" id="productDetailAdd" ${need ? 'aria-disabled="true"' : ''}>Tambah ke Troli</button><div class="product-detail-cart-total">${fmt(unit * qty)}</div></div>
   </div>`;
+}
+// Pilihan wajib yang belum dipilih: 'size' | 'temp' | ''
+function detailMissing(item){
+  const o = state.detailOpts;
+  if(itemSizes().length && !itemSizes().some(s => s.id === o.size)) return 'size';
+  if(itemHasTemp(item) && o.temp !== 'hot' && o.temp !== 'ice') return 'temp';
+  return '';
+}
+// Ikon cawan bergaris; titik di tengah jadi hijau bila saiz dipilih
+function cupOutline(h){
+  return `<svg viewBox="0 0 26 ${h}" width="22" height="${h}" aria-hidden="true"><rect x="1.5" y="2" width="23" height="3.5" rx="1.2" fill="#fff" stroke="#6B6460" stroke-width="1.4"/><path d="M3.5 5.5h19l-2.3 ${h - 7.5}H5.8z" fill="#fff" stroke="#6B6460" stroke-width="1.4"/><circle class="dopt-dot" cx="13" cy="${h / 2 + 2.5}" r="3.8" fill="none" stroke="#6B6460" stroke-width="1.3"/></svg>`;
+}
+function openProductDetail(id){
+  const item = MENU.find(m => m.id === id);
+  if(!item || !isItemPublished(item)) return;
+  state.itemDetailId = item.id;
+  state.detailQty = 1;
+  state.detailOpts = { size:'', temp:'', sweet:DRINK_OPTS.sweetOn ? DRINK_OPTS.sweet[0] : '', shot:0 };
+  state.detailTried = false;
+  state.view = 'item-detail';
+  render();
+  const page = document.querySelector('.product-detail-page');
+  if(page) page.scrollTop = 0;
 }
 
 function renderCustomerTabbar(){
@@ -6346,66 +6649,56 @@ function customerCategories(){
   return list.length ? list : CATEGORIES.slice(0, 1);
 }
 function renderMenu(){
-  let totalQty = 0, totalPrice = 0;
-  for(const item of MENU){
-    const q = state.cart[item.id] || 0;
-    totalQty += q;
-    totalPrice += q * getItemPrice(item);
-  }
+  const { qty: totalQty, price: totalPrice } = cartTotals();
 
   const custCats = customerCategories();
   const activeCat = custCats.some(c => c.id === state.menuCategory) ? state.menuCategory : (custCats[0] || {}).id;
   const catItems = MENU.filter(m => m.category === activeCat);
 
-  const cards = catItems.map(item => {
-    const q = state.cart[item.id] || 0;
+  // v3.17.0: kad menu hanya tunjuk harga; tekan untuk buka page pilihan air
+  const minAdd = itemSizes().length ? Math.min(...itemSizes().map(s => s.add)) : 0;
+  const hasMore = itemSizes().length > 1;
+  // Fasa goyang ikut jam (bukan masa render) supaya render semula tidak mula semula animasi
+  const wiggleNow = Date.now() / 1000;
+  const cards = catItems.map((item, wi) => {
+    const q = itemQtyInCart(item.id);
     const published = isItemPublished(item);
-    const t = state.itemTemp[item.id] || 'hot';
-    const tempHtml = item.temp === 'both' ? `
-      <div class="temp-toggle">
-        <button class="temp-btn ${t==='hot'?'active':''}" data-temp="hot" data-id="${item.id}">HOT</button>
-        <button class="temp-btn ${t==='ice'?'active':''}" data-temp="ice" data-id="${item.id}">ICE</button>
-      </div>` : '';
     return `
-      <div class="menu-card ${published?'':'sold-out'}" data-product-id="${item.id}" role="button" tabindex="${published?'0':'-1'}" aria-label="Lihat ${escapeHtml(getItemName(item))}" aria-disabled="${published?'false':'true'}">
+      <div class="menu-card menu-card-v2 ${published?'':'sold-out'}" data-product-id="${item.id}" role="button" tabindex="${published?'0':'-1'}" aria-label="Pilih ${escapeHtml(getItemName(item))}" aria-disabled="${published?'false':'true'}" style="--wd:-${((wiggleNow + wi * 1.3) % 4.5).toFixed(2)}s">
         <div class="photo">
           <img src="${getItemImage(item)}" alt="${item.id}" loading="eager" decoding="async">
         </div>
         <div class="info">
           <div class="name">${getItemName(item)}</div>
-          <div class="price">${fmt(getItemPrice(item))}</div>
+          <div class="price">${hasMore ? '<small>dari</small> ' : ''}${fmt(getItemPrice(item) + minAdd)}</div>
+          ${q ? `<span class="menu-in-cart">${q} dalam troli</span>` : ''}
         </div>
-        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
-          ${tempHtml}
-          <div class="stepper">
-            <button class="minus" data-id="${item.id}" ${published?'':'disabled'}>−</button>
-            <div class="qty">${q}</div>
-            <button class="plus" data-id="${item.id}" ${published?'':'disabled'}>+</button>
-          </div>
-        </div>
+        <span class="menu-go" aria-hidden="true">&#8250;</span>
       </div>
     `;
   }).join('');
 
-  const tabs = custCats.map(c => `
-    <button class="menu-cat-tab ${c.id===activeCat?'active':''}" data-cat="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>
-  `).join('');
+  // v3.17.0: kategori menegak di sebelah kiri
+  const tabs = custCats.map(c => {
+    const n = MENU.filter(m => m.category === c.id).length;
+    return `<button class="menu-cat-tab ${c.id===activeCat?'active':''}${c.id===activeCat && Date.now() - (state.catPopAt || 0) < 450 ? ' pop' : ''}" data-cat="${escapeHtml(c.id)}" aria-current="${c.id===activeCat?'true':'false'}">
+      <span class="menu-side-ico" aria-hidden="true">${iconCup(c.id === 'mocktail' ? 'ice' : 'hot')}</span>
+      <span class="menu-side-label">${escapeHtml(c.label)}</span><small>${n} menu</small></button>`;
+  }).join('');
 
   return `
     <div class="menu-header">
       <h2>Senarai Kopi Yang Hebat</h2>
-      <p>Pilih minuman & tekan + untuk tambah kuantiti</p>
+      <p>Tekan minuman untuk pilih saiz &amp; suhu</p>
     </div>
-    <div class="menu-cat-tabs-wrap">
-      <div class="menu-cat-tabs" id="catTabs">${tabs}</div>
-      <button class="cat-arrow left hidden" id="catArrowLeft" aria-label="Kategori sebelum">&#8249;</button>
-      <button class="cat-arrow right" id="catArrowRight" aria-label="Kategori seterusnya">&#8250;</button>
+    <div class="menu-split">
+      <nav class="menu-side" id="catTabs" aria-label="Kategori menu">${tabs}</nav>
+      <div class="menu-list" id="menuList">${cards}</div>
     </div>
-    <div class="menu-list" id="menuList">${cards}</div>
-    <div class="cart-bar menu-next-bar">
-      <div class="next-summary">${totalQty ? `<strong>${totalQty} cawan</strong> · ${fmt(totalPrice)}` : 'Tekan + untuk pilih minuman'}</div>
-      <button id="previewOrder" ${totalQty===0?'disabled':''}>Next</button>
-    </div>
+    ${totalQty ? `<div class="cart-bar menu-next-bar">
+      <div class="next-summary"><strong>${totalQty} cawan</strong> · ${fmt(totalPrice)}</div>
+      <button id="previewOrder">Next</button>
+    </div>` : ''}
   `;
 }
 
@@ -6696,25 +6989,26 @@ async function loadAdminAccounts(){
 /* ---------- preview ---------- */
 function renderPreview(){
   let totalQty = 0, totalPrice = 0;
-  const rows = MENU.filter(item => (state.cart[item.id]||0) > 0).map(item => {
-    const q = state.cart[item.id];
+  // v3.17.0: satu baris bagi setiap gabungan saiz / suhu / manis / shot
+  const rows = cartLines().map(({ key, item, opts, qty: q, unit }) => {
     totalQty += q;
-    totalPrice += q * getItemPrice(item);
-    const t = state.itemTemp[item.id] || 'hot';
-    const tempBadge = item.temp === 'both'
-      ? `<span style="display:inline-block;background:${t==='hot'?'#E8862C':'#3B82F6'};color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:10px;margin-left:6px;letter-spacing:0.5px;">${t==='hot'?'🔥 HOT':'🧊 ICE'}</span>`
+    totalPrice += q * unit;
+    const tempBadge = opts.temp
+      ? `<span class="line-temp ${opts.temp}">${opts.temp==='hot'?'🔥 Panas':'🧊 Sejuk'}</span>`
       : '';
+    const rest = lineOptionText(Object.assign({}, opts, { temp:'' }));
     return `
       <div class="menu-card">
         <div class="photo"><img src="${getItemImage(item)}" alt="${item.id}" loading="eager" decoding="async"></div>
         <div class="info">
           <div class="name">${getItemName(item)}${tempBadge}</div>
-          <div class="price">${fmt(getItemPrice(item))} x ${q} = ${fmt(getItemPrice(item)*q)}</div>
+          ${rest ? `<div class="line-opts">${escapeHtml(rest)}</div>` : ''}
+          <div class="price">${fmt(unit)} x ${q} = ${fmt(unit*q)}</div>
         </div>
         <div class="stepper">
-          <button class="minus" data-id="${item.id}">−</button>
+          <button class="minus" data-key="${escapeHtml(key)}" aria-label="Kurang">−</button>
           <div class="qty">${q}</div>
-          <button class="plus" data-id="${item.id}">+</button>
+          <button class="plus" data-key="${escapeHtml(key)}" aria-label="Tambah">+</button>
         </div>
       </div>
     `;
@@ -8455,7 +8749,8 @@ function renderDashTopSelling(orders, now){
     const d = new Date(o.createdAt);
     if(isOrderRejected(o) || d.getMonth() !== now.getMonth() || d.getFullYear() !== now.getFullYear()) return;
     (o.items || []).forEach(i => {
-      const name = String(i.name || '').replace(/\s*\((Hot|Ice)\)$/i, '');
+      // v3.17.0: buang suhu & pilihan (" (Ice) · Tall · ...") supaya satu menu dikira bersama
+      const name = String(i.name || '').replace(/\s·\s.*$/, '').replace(/\s*\((Hot|Ice)\)$/i, '');
       tally[name] = (tally[name] || 0) + (Number(i.qty) || 0);
       total += Number(i.qty) || 0;
     });
@@ -8964,6 +9259,74 @@ function handlePmenuUpload(input){
   reader.readAsDataURL(file);
 }
 
+/* v3.17.0: tetapan pilihan air (saiz, tahap manis, shot espresso) */
+function renderDrinkOptionsAdmin(){
+  const d = DRINK_OPTS;
+  const rows = [0, 1, 2, 3].map(i => {
+    const s = d.sizes[i] || { label:'', oz:'', add:'' };
+    return `<div class="dopt-adm-size">
+        <span class="dopt-adm-no">${i + 1}</span>
+        <input type="text" data-dopt-size-label="${i}" value="${escapeHtml(s.label)}" placeholder="${i < 2 ? 'Nama saiz' : 'Kosong = tiada'}" maxlength="20">
+        <input type="text" data-dopt-size-oz="${i}" value="${escapeHtml(s.oz)}" placeholder="cth. 12 oz" maxlength="12">
+        <label class="dopt-adm-money">+RM <input type="number" data-dopt-size-add="${i}" value="${s.label ? s.add : ''}" step="0.50" min="0" max="50" placeholder="0.00"></label>
+      </div>`;
+  }).join('');
+  const cats = CATEGORIES.map(c => `<label class="dopt-adm-chk"><input type="checkbox" data-dopt-shot-cat="${escapeHtml(c.id)}" ${d.shotCats.includes(c.id) ? 'checked' : ''}> ${escapeHtml(c.label)}</label>`).join('');
+  return `<div class="pmenu-section-box dopt-adm">
+    <div class="pmenu-section-header"><span>&#9749; Pilihan Air <small>(page bila pelanggan tekan air)</small></span></div>
+    <div class="dopt-adm-body">
+      <div class="dopt-adm-group">
+        <label class="dopt-adm-switch"><input type="checkbox" id="doptSizesOn" ${d.sizesOn ? 'checked' : ''}> <b>Saiz</b> (pelanggan wajib pilih)</label>
+        <div class="dopt-adm-head"><span></span><span>Nama</span><span>Isi padu</span><span>Tambahan harga</span></div>
+        ${rows}
+        <p class="dopt-adm-note">Harga air = harga menu + tambahan saiz. Saiz 1 biasanya +RM0.00.</p>
+      </div>
+      <div class="dopt-adm-group">
+        <label class="dopt-adm-switch"><input type="checkbox" id="doptSweetOn" ${d.sweetOn ? 'checked' : ''}> <b>Tahap Manis</b></label>
+        <input type="text" id="doptSweet" value="${escapeHtml(d.sweet.join(', '))}" placeholder="Biasa, Kurang Manis, Tanpa Gula">
+        <p class="dopt-adm-note">Asingkan dengan koma. Yang pertama jadi pilihan asal.</p>
+      </div>
+      <div class="dopt-adm-group">
+        <label class="dopt-adm-switch"><input type="checkbox" id="doptShotOn" ${d.shotOn ? 'checked' : ''}> <b>Shot Espresso Tambahan</b></label>
+        <div class="dopt-adm-inline">
+          <label class="dopt-adm-money">RM <input type="number" id="doptShotPrice" value="${d.shotPrice}" step="0.50" min="0" max="50"> / shot</label>
+          <label class="dopt-adm-money">Maksimum <input type="number" id="doptShotMax" value="${d.shotMax}" step="1" min="1" max="5"> shot</label>
+        </div>
+        <div class="dopt-adm-cats"><span>Untuk kategori:</span>${cats}</div>
+      </div>
+      <p class="dopt-adm-note">Panas / Sejuk ikut tetapan setiap menu (menu Hot/Ice). Pelanggan wajib pilih.</p>
+      <button type="button" class="pmenu-save-btn dopt-adm-save" id="doptSave">&#128190; Simpan Pilihan Air</button>
+    </div>
+  </div>`;
+}
+async function saveDrinkOptionsAdmin(){
+  const val = sel => { const el = document.querySelector(sel); return el ? el.value : ''; };
+  const on = id => { const el = document.getElementById(id); return !!(el && el.checked); };
+  const sizes = [0, 1, 2, 3].map(i => ({ label: val(`[data-dopt-size-label="${i}"]`).trim(), oz: val(`[data-dopt-size-oz="${i}"]`).trim(), add: Number(val(`[data-dopt-size-add="${i}"]`)) || 0 }))
+    .filter(s => s.label);
+  if(on('doptSizesOn') && !sizes.length) return showToast('Isi sekurang-kurangnya satu nama saiz.', 'error');
+  const sweet = val('#doptSweet').split(',').map(s => s.trim()).filter(Boolean);
+  const opts = normalizeDrinkOpts({
+    sizesOn: on('doptSizesOn'), sizes,
+    sweetOn: on('doptSweetOn'), sweet,
+    shotOn: on('doptShotOn'), shotPrice: Number(val('#doptShotPrice')), shotMax: Number(val('#doptShotMax')),
+    shotCats: [...document.querySelectorAll('[data-dopt-shot-cat]')].filter(c => c.checked).map(c => c.dataset.doptShotCat)
+  });
+  // Butang sahaja dikunci; borang tidak dirender semula supaya isian tidak hilang jika gagal
+  const btn = document.getElementById('doptSave');
+  if(btn){ btn.disabled = true; btn.textContent = 'Menyimpan...'; }
+  const r = await gasPost('setMeta', { key:'drink-options', value: JSON.stringify(opts) }, 30000);
+  if(r && r.ok){
+    DRINK_OPTS = normalizeDrinkOpts(r.options || opts);
+    try{ localStorage.setItem(DRINK_OPTS_KEY, JSON.stringify(DRINK_OPTS)); }catch(e){}
+    showToast('✅ Pilihan air disimpan.', 'success');
+    render();
+  } else {
+    showToast(r && r.error === 'INVALID_OPTIONS' ? '⚠️ Tetapan tidak sah.' : '⚠️ Tidak berjaya disimpan. Semak sambungan.', 'error');
+    if(btn){ btn.disabled = false; btn.innerHTML = '&#128190; Simpan Pilihan Air'; }
+  }
+}
+
 function renderAdminMenu(){
   const cats = CATEGORIES;
   // v3.7.2: tajuk & penerangan kini dalam banner merah (renderAdminHero)
@@ -8971,6 +9334,7 @@ function renderAdminMenu(){
   // v3.15.0: admin cipta kategori & menu sendiri
   html += '<div class="pmenu-toolbar"><p>Tekan <b>+ Tambah Menu</b> di hujung setiap kategori untuk menu baru.</p>'
     + '<button type="button" class="pmenu-add-cat" data-pmenu-add-cat>&#10133; Tambah Kategori</button></div>';
+  html += renderDrinkOptionsAdmin();
 
   cats.forEach(function(cat) {
     const items = MENU.filter(function(m){ return m.category === cat.id; });
@@ -9241,7 +9605,7 @@ function toggleMenuPublished(itemId){
   if(!item) return;
   const published = !isItemPublished(item);
   menuPublished[itemId] = published;
-  if(!published) state.cart[itemId] = 0;
+  if(!published) dropItemFromCart(itemId);
   try{
     const saved = JSON.parse(localStorage.getItem('kfedeSolMenuPublished') || '{}');
     saved[itemId] = published;
@@ -9829,54 +10193,38 @@ function bindViewEvents(){
 
   if(state.view === 'menu' || state.view === 'preview'){
     document.querySelectorAll('.menu-card[data-product-id]').forEach(card=>{
-      const openDetail = () => {
-        const item = MENU.find(m => m.id === card.dataset.productId);
-        if(!item || !isItemPublished(item)) return;
-        state.itemDetailId = item.id;
-        state.detailQty = 1;
-        state.view = 'item-detail';
-        render();
-      };
-      card.onclick = e => { if(!e.target.closest('button')) openDetail(); };
+      const openDetail = () => openProductDetail(card.dataset.productId);
+      card.onclick = () => openDetail();
       card.onkeydown = e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openDetail(); } };
-      card.querySelectorAll('.photo, .info').forEach(area=>{
-        area.onclick = e => { e.stopPropagation(); openDetail(); };
-      });
     });
-    document.querySelectorAll('.menu-card .plus').forEach(btn=>{
+    // v3.17.0: + / − hanya di Pratonton, bagi setiap baris troli
+    document.querySelectorAll('.menu-card .plus[data-key]').forEach(btn=>{
       btn.onclick = () => {
-        const id = btn.dataset.id;
-        const item = MENU.find(m => m.id === id);
+        const key = btn.dataset.key;
+        const item = MENU.find(m => m.id === parseCartKey(key).id);
         if(!item || !isItemPublished(item)) return;
-        state.cart[id] = (state.cart[id]||0) + 1;
+        state.cart[key] = Math.min(99, (state.cart[key]||0) + 1);
         render();
       };
     });
-    document.querySelectorAll('.menu-card .minus').forEach(btn=>{
+    document.querySelectorAll('.menu-card .minus[data-key]').forEach(btn=>{
       btn.onclick = () => {
-        const id = btn.dataset.id;
-        state.cart[id] = Math.max(0, (state.cart[id]||0) - 1);
-        if(state.view === 'preview'){
-          const hasItems = MENU.some(m => (state.cart[m.id]||0) > 0);
-          if(!hasItems){ state.view = 'menu'; }
-        }
+        const key = btn.dataset.key;
+        const left = Math.max(0, (state.cart[key]||0) - 1);
+        if(left) state.cart[key] = left; else delete state.cart[key];
+        if(state.view === 'preview' && !cartTotals().qty) state.view = 'menu';
         render();
       };
     });
     document.querySelectorAll('.popular-plus').forEach(btn=>{
-      btn.onclick = () => {
-        const id = btn.dataset.id;
-        const item = MENU.find(m => m.id === id);
-        if(!item || !isItemPublished(item)) return;
-        state.cart[id] = (state.cart[id]||0) + 1;
-        render();
-      };
+      btn.onclick = () => openProductDetail(btn.dataset.id);
     });
   }
 
   if(state.view === 'menu'){
     document.querySelectorAll('.menu-cat-tab').forEach(btn=>{
       btn.onclick = () => {
+        if(state.menuCategory !== btn.dataset.cat) state.catPopAt = Date.now();
         state.menuCategory = btn.dataset.cat;
         render();
         scrollActiveTabIntoView();
@@ -9885,7 +10233,7 @@ function bindViewEvents(){
     const catTabs = document.getElementById('catTabs');
     const catArrowLeft = document.getElementById('catArrowLeft');
     const catArrowRight = document.getElementById('catArrowRight');
-    if(catTabs){
+    if(catTabs && catArrowLeft && catArrowRight){
       const updateArrows = () => {
         const maxScroll = catTabs.scrollWidth - catTabs.clientWidth;
         catArrowLeft.classList.toggle('hidden', catTabs.scrollLeft <= 4);
@@ -9924,6 +10272,7 @@ function bindViewEvents(){
           nextIdx = (idx - 1 + cats.length) % cats.length;
         }
         state.menuCategory = cats[nextIdx].id;
+        state.catPopAt = Date.now();
         render();
         scrollActiveTabIntoView();
       }, { passive: true });
@@ -9932,8 +10281,7 @@ function bindViewEvents(){
     const previewBtn = document.getElementById('previewOrder');
     if(previewBtn){
       previewBtn.onclick = () => {
-        const totalQty = MENU.reduce((s,m)=> s + (state.cart[m.id]||0), 0);
-        if(totalQty === 0) return;
+        if(cartTotals().qty === 0) return;
         state.view = 'preview';
         render();
       };
@@ -9991,6 +10339,9 @@ function bindViewEvents(){
     bindSalesChart();
     // v3.15.0: kategori & menu ciptaan admin
     document.querySelectorAll('[data-pmenu-add-cat]').forEach(btn => { btn.onclick = () => pmenuAddCategory(); });
+    // v3.17.0: tetapan pilihan air
+    const doptSave = document.getElementById('doptSave');
+    if(doptSave) doptSave.onclick = () => saveDrinkOptionsAdmin();
     document.querySelectorAll('[data-pmenu-rename-cat]').forEach(btn => { btn.onclick = () => pmenuRenameCategory(btn.dataset.pmenuRenameCat); });
     document.querySelectorAll('[data-pmenu-delete-cat]').forEach(btn => { btn.onclick = () => pmenuDeleteCategory(btn.dataset.pmenuDeleteCat); });
     document.querySelectorAll('[data-pmenu-add-item]').forEach(btn => { btn.onclick = () => pmenuAddItem(btn.dataset.pmenuAddItem); });
@@ -10675,13 +11026,14 @@ function startAdminClock(){
 }
 
 async function submitOrder(){
-  const items = MENU.filter(m => (state.cart[m.id]||0) > 0)
-    .map(m => {
-      const temp = m.temp === 'both' ? (state.itemTemp[m.id] || 'hot') : null;
-      const name = temp ? m.name + ' (' + (temp === 'hot' ? 'Hot' : 'Ice') + ')' : m.name;
-      // v3.13.0: id & temp dihantar; server tentukan nama & harga sebenar
-      return { id: m.id, temp: temp || '', name, qty: state.cart[m.id], price: getItemPrice(m) };
-    });
+  // v3.17.0: satu item bagi setiap baris troli, dengan saiz / manis / shot.
+  // Server tentukan nama & harga sebenar; nama di sini hanya untuk paparan sementara.
+  const items = cartLines().map(({ item: m, opts, qty, unit }) => {
+    const extra = lineOptionText(Object.assign({}, opts, { temp:'' }));
+    const t = opts.temp === 'hot' ? 'Hot' : opts.temp === 'ice' ? 'Ice' : '';
+    const name = m.name + (t ? ' (' + t + ')' : '') + (extra ? ' · ' + extra : '');
+    return { id: m.id, temp: opts.temp || '', size: opts.size || '', sweet: opts.sweet || '', shot: opts.shot || 0, name, qty, price: unit };
+  });
   if(items.length === 0) return;
 
   const ctx = getAudioCtx();
@@ -11076,7 +11428,7 @@ function setupPolling(){
           const published = publishedMap[id] !== false;
           if(menuPublished[id] !== published){
             menuPublished[id] = published;
-            if(!published && state.cart[id]) state.cart[id] = 0;
+            if(!published) dropItemFromCart(id);
             changed = true;
           }
         });
@@ -11281,7 +11633,7 @@ async function checkMidnightReset(){
    memadam langganan notifikasi). Troli, page & giliran disimpan sebelum
    restart. Jika pengguna sedang menaip / popup terbuka, tunggu saat selamat.
    SETIAP ZIP BARU: tukar BUILD_ID di sini DAN dalam version.json. */
-const BUILD_ID = '3.16.0-20261118h';
+const BUILD_ID = '3.17.0-20261207a';
 let newBuildId = null, updateBannerShown = false;
 function updateSafeNow(){
   const a = document.activeElement;

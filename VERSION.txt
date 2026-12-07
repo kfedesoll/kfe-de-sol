@@ -1,4 +1,9 @@
 ﻿K'fe De Sol Web GUI
+Version: v3.17.0
+Build: 2026-12-07
+Backend: Code_v3_for_v3.17.0.gs (WAJIB; version action returns v3.17.0-secure; meta drink-options (setMeta dibersihkan); addOrder terima size / sweet / shot dan kira harga tambahan)
+Features: v3.17.0: Menu pelanggan harga sahaja, tekan air buka page pilihan (saiz bulatan hijau, Suhu wajib, Tahap Manis, Shot Espresso, Kuantiti). Troli asingkan setiap gabungan pilihan. Admin > Menu > Pilihan Air untuk tukar saiz / harga / manis / shot. Animasi asap & titisan di page air dibuang. Termasuk semua v3.16.0.
+Previous: v3.16.0
 Version: v3.16.0
 Build: 2026-11-18
 Backend: Code_v3_for_v3.16.0.gs (WAJIB; version action returns v3.16.0-secure; meta points-enabled & referral-enabled ('0' = tidak aktif, asal aktif); rewards & myLoyalty pulangkan pointsOn, refOn)
